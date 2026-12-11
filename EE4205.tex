@@ -1,0 +1,1308 @@
+\documentclass{article}
+\usepackage{multirow}
+\usepackage{mathtools}
+\usepackage{braket}
+\usepackage{mathrsfs}
+\usepackage{bbold}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath}
+\usepackage{titling}
+
+\setlength{\droptitle}{-8em}
+\title{EE4205 Quantum Communication and Cryptography\vspace{-4em}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Linear algebra}
+\setlength{\parindent}{0ex}
+\renewcommand{\arraystretch}{1.25}
+\setlength\arraycolsep{2pt}
+
+\subsection{Definitions}
+\(\ket{v}\) ket \(\Rightarrow\) column vector, i.e.
+$\begin{pmatrix}
+    c_1 \\
+    c_2 \\
+\end{pmatrix}$, \(\bra{v}\) bra \(\Rightarrow\) row vector, i.e.
+$\begin{pmatrix}
+    r_1 & r_2
+\end{pmatrix}$
+
+\hfill
+
+\(\langle v|^\dagger = \langle v|^{*^T} = |v\rangle\), i.e. $\langle v|$ is the conjugate transpose of $|v \rangle$
+
+\hfill
+
+\(m \times n \) matrix $M = \begin{pmatrix}
+    a_{11} & a_{12} & \cdots & a_{1n}\\
+    a_{21} & a_{22} & \cdots & a_{2n}\\
+    \vdots & \vdots & \ddots & \vdots\\
+    a_{m1} & a_{m2} & \cdots & a_{mn}\\
+\end{pmatrix}$
+
+\(|0\rangle = \begin{pmatrix}
+    1 \\
+    0 \\
+\end{pmatrix}, |1\rangle = \begin{pmatrix}
+    0 \\
+    1 \\
+\end{pmatrix}, \langle 0| = \begin{pmatrix}
+    1 & 0 \\
+\end{pmatrix}, \langle 1| = \begin{pmatrix}
+    0 & 1 \\
+\end{pmatrix}\)
+
+\hfill
+
+\(|+\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 \\
+    1 \\
+\end{pmatrix}, |-\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 \\
+    -1 \\ 
+\end{pmatrix}, \langle +| = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 & 1 \\
+\end{pmatrix}, \langle -| = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 & -1 \\
+\end{pmatrix}\)
+
+\hfill
+
+\(|+_i\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 \\
+    i \\
+\end{pmatrix}, |-_i\rangle = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 \\
+    -i \\ 
+\end{pmatrix}, \langle +_i| = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 & -i \\
+\end{pmatrix}, \langle -_i| = \frac{1}{\sqrt{2}} \begin{pmatrix}
+    1 & i \\
+\end{pmatrix}\)
+
+\subsection{Arithmetic}
+
+Inner product \(\langle v_1|v_2\rangle = \begin{pmatrix}
+    a & b
+\end{pmatrix}\begin{pmatrix}
+    c \\
+    d \\
+\end{pmatrix} =  ac + bd\)
+
+\hfill
+
+Outer product \(|v_1\rangle\langle v_2| = \begin{pmatrix}
+    a \\
+    b \\
+\end{pmatrix}\begin{pmatrix}
+    c & d
+\end{pmatrix} = \begin{pmatrix}
+    ac & ad \\
+    bc & bd
+\end{pmatrix}\)
+
+\hfill 
+
+\(|v_1\rangle \otimes |v_2\rangle = \begin{pmatrix}
+    a\\
+    b\\
+\end{pmatrix}\otimes\begin{pmatrix}
+    c \\
+    d
+\end{pmatrix} = \begin{pmatrix}
+    a \begin{pmatrix}
+    c\\
+    d\\
+\end{pmatrix}\\
+    b\begin{pmatrix}
+    c\\
+    d\\
+\end{pmatrix}\\
+\end{pmatrix} = \begin{pmatrix}
+    ac\\
+    ad\\
+    bc\\
+    bd\\
+\end{pmatrix} = |v_1v_2\rangle \)
+
+\hfill
+
+\(\langle v_1| \otimes \langle v_2| = \begin{pmatrix}
+    a & b
+\end{pmatrix}\otimes\begin{pmatrix}
+    c & d
+\end{pmatrix} = \begin{pmatrix}
+    a \begin{pmatrix}
+    c & d
+\end{pmatrix} & b \begin{pmatrix}
+    c & d
+\end{pmatrix}
+\end{pmatrix} = \begin{pmatrix}
+    ac & ad & bc & bd
+\end{pmatrix} = \langle v_1 v_2|\)
+
+\hfill
+
+\(|v_1\rangle \otimes \langle v_2| = \begin{pmatrix}
+    a\\
+    b\\
+\end{pmatrix} \otimes \begin{pmatrix}
+    c & d\\
+\end{pmatrix} = \begin{pmatrix}
+    ac & ad\\
+    bc & bd\\
+\end{pmatrix} = |v_1\rangle \langle v_2|\)
+
+\hfill 
+
+\(\langle v|M = \begin{pmatrix}
+    a & b
+\end{pmatrix}\begin{pmatrix}
+    c & e \\
+    d & f \\
+\end{pmatrix} = \begin{pmatrix}
+    ac + bd & ae + bf
+\end{pmatrix}\)
+
+\hfill
+
+\(M|v\rangle = \begin{pmatrix}
+    a & c\\
+    b & d\\
+\end{pmatrix}\begin{pmatrix}
+    e \\
+    f
+\end{pmatrix} = \begin{pmatrix}
+    ae + cf \\
+    be + df
+\end{pmatrix}\)
+
+\hfill
+
+\(MN = \begin{pmatrix}
+    a & c\\
+    b & d\\
+\end{pmatrix}\begin{pmatrix}
+    e & g\\
+    f & h\\
+\end{pmatrix} = \begin{pmatrix}
+    ae + cf & ag + ch \\
+    be + df & bg + dh \\
+\end{pmatrix}\)
+
+\hfill
+
+\((A \cdot B) \otimes (C \cdot D) = (A \otimes C) \cdot (B \otimes D)\)
+
+\hfill
+
+\((A \pm B) \otimes C = A \otimes C \pm B \otimes C\)
+
+\hfill
+
+\(A \otimes (B \pm C) = A \otimes B \pm A \otimes C\)
+
+\hfill
+
+\((A \otimes B) \otimes C = A \otimes (B \otimes C)\)
+
+\newpage
+
+\subsection{Properties}
+
+\subsubsection{Normality}
+
+A vector $v$ is normalized if its norm \( \sqrt{\langle v | v \rangle} = 1\). 
+
+To normalize $v$, scale $v$ by the inverse of its norm $\Rightarrow \frac{v}{\sqrt{\langle v | v \rangle}}$. 
+
+\hfill
+
+Two vectors $u$ and $v$ are orthogonal if $\langle u | v \rangle = 0 = \langle v | u \rangle$.
+
+Two vectors $u$ and $v$ are orthonormal if they are orthogonal, and also both normalized.
+
+\hfill
+
+An orthonormal basis $B$ is an orthonormal vector set $\{v_1, v_2, ..., v_m\}$ in vector space $V \subseteq \mathbb{C}^n$ such that every vector $u \in V$ can be expressed as $u = c_1v_1 + c_2v_2 + ... + c_mv_m$.
+
+An example orthonormal basis is \(\{\alpha|0\rangle + \beta|1\rangle, \beta^* |0\rangle - \alpha^* |1\rangle\}\), $\alpha, \beta \in \mathbb{C}$ such that $|\alpha|^2 + |\beta|^2 = 1$.
+
+\subsubsection{Operators}
+
+The transpose of a matrix is an operator which flips a $m \times n$ matrix $M$ over its diagonal, producing $n \times m$ matrix $M^T$ $\Rightarrow M = (M^T)^T$.
+
+\hfill
+
+The conjugate transpose of a matrix is an operator which transposes a $m \times n$ matrix $M$ and applies complex conjugation to every entry, producing $n \times m$ matrix $M^\dagger$ $\Rightarrow M = (M^\dagger)^\dagger$.
+
+Example: $M = \begin{pmatrix}
+    a & c & e\\
+    b & d & f\\
+\end{pmatrix}, M^T = \begin{pmatrix}
+    a & b\\
+    c & d\\
+    e & f\\
+\end{pmatrix}, M^\dagger = \begin{pmatrix}
+    a^* & b^*\\
+    c^* & d^*\\
+    e^* & f^*\\
+\end{pmatrix}$
+
+\hfill
+
+A square matrix is a matrix with the same number of rows and columns.
+
+\hfill
+
+A $n \times n$ square matrix $M$ is invertible if there exists its multiplicative inverse $n \times n$ square matrix $M^{-1}$ such that $MM^{-1} = M^{-1}M = \mathbb{I}_n$.
+
+\hfill
+
+A $n \times n$ square matrix $M$ is orthogonal if $M^T = M^{-1} \Rightarrow M^TM = MM^T = \mathbb{I}_n$. 
+
+A $n \times n$ square matrix $M$ is unitary if $M^\dagger = M^{-1} \Rightarrow M^\dagger M = MM^\dagger = \mathbb{I}_n$.
+
+A square matrix $M$ is Hermitian if $M^\dagger = M$.
+
+\subsubsection{Eigenvalues \& Eigenvectors}
+
+A scalar $\lambda$ and non-zero vector $v$ are called an eigenvalue and eigenvector pair of a matrix $M$ if $Mv = \lambda v$.
+
+An $n \times n$ complex square matrix has $n$ eigenvalues counting algebraic multiplicity, but not necessarily $n$ linearly independent eigenvectors. Hermitian and unitary matrices have an orthonormal eigenbasis.
+
+\hfill
+
+\(M_{2 \times 2} = \begin{pmatrix}
+    a & c\\
+    b & d\\
+\end{pmatrix}, \text{ } M_{3 \times 3} = \begin{pmatrix}
+    a & d & g\\
+    b & e & h\\
+    c & f & i
+\end{pmatrix}\)
+
+\hfill
+
+The determinant of a matrix is also the product of its eigenvalues, i.e.
+
+\(\text{det}(M_{2 \times 2}) = ad - bc = \lambda_1\lambda_2, \text{ det}(M_{3 \times 3}) = a(ei - fh) - b(di - fg) + c(dh - eg) = \lambda_1\lambda_2\lambda_3\).
+
+\hfill
+
+The trace of a matrix is the sum of its diagonal elements and also its eigenvalues, i.e. 
+
+\(\text{tr}(M_2) = a + d = \lambda_1 + \lambda_2, \text{ tr}(M_3) = a + e + i = \lambda_1 + \lambda_2 + \lambda_3\). However, this does not imply that $a = \lambda_1$ and $d = \lambda_2$ or vice versa.
+
+\newpage
+
+\subsubsection{Pure qubit states}
+
+A pure qubit state is $|\phi\rangle = \alpha|0\rangle + \beta|1\rangle$, where $\alpha,\beta \in \mathbb{C}$ and $|\alpha|^2+|\beta|^2=1$. The computational basis is $\{|0\rangle,|1\rangle\}$, and the measurement probabilities are $p_0=|\alpha|^2$ and $p_1=|\beta|^2$.
+
+
+\hfill
+
+A pure 2-qubit state is $|\phi\rangle_2 = \alpha|00\rangle + \beta|01\rangle + \gamma|10\rangle + \delta|11\rangle$, where $\alpha,\beta,\gamma,\delta\in\mathbb{C}$ and $|\alpha|^2+|\beta|^2+|\gamma|^2+|\delta|^2=1$. The computational-basis outcome probabilities are $p_{00}=|\alpha|^2$, $p_{01}=|\beta|^2$, $p_{10}=|\gamma|^2$, $p_{11}=|\delta|^2$, using $p_x=|\langle x|\phi\rangle|^2=\langle x|\phi\rangle\langle\phi|x\rangle$.
+
+
+\hfill
+
+Generalizing, the pure quantum state of an $n$-qubit system is defined as $|\phi \rangle_n = \sum\limits_{x \in \{0, 1\}^n} \alpha_x|x \rangle$, with $\alpha_x \in \mathbb{C}$ and $\sum\limits_x |\alpha_x|^2 = 1$, where $p_x = |\alpha_x|^2$.
+
+\subsubsection{Mixed qubit states}
+
+\(\rho_{AB} = \begin{pmatrix}
+    a & e & i & m\\
+    b & f & j & n\\
+    c & g & k & o\\
+    d & h & l & p\\
+\end{pmatrix}\)
+
+
+\hfill
+
+The subsystems of a 2-qubit density matrix \(\rho_{AB}\) are defined by the partial traces:
+
+
+
+\(\text{tr}_B(\rho_{AB}) = \rho_{A} = \begin{pmatrix}
+    a + f & i + n \\
+    c + h & k + p \\
+\end{pmatrix}\), \(\text{tr}_A(\rho_{AB}) = \rho_{B} = \begin{pmatrix}
+    a + k & e + o \\
+    b + l & f + p \\
+\end{pmatrix}\)
+
+\subsubsection{Entanglement}
+
+A classical state is always unentangled.
+
+The pure quantum state of a n-qubit system is fully separable if and only if it can be expressed as \(|\phi\rangle_n = \bigotimes\limits_{i=1}^n |\phi_i\rangle\). It suffices to check for separability of pure quantum states by comparing coefficients of their product state, i.e. if $|\phi \rangle_2 = \alpha|00\rangle + \beta|01\rangle + \gamma|10\rangle + \delta|11\rangle$, then it is separable if and only if $|\phi \rangle_2 = (A|0\rangle + B|1\rangle) \otimes (C|0\rangle + D|1\rangle)$.
+
+This implies $|\phi \rangle_2 = AC|00\rangle + AD|01 \rangle + BC|10 \rangle + BD|11\rangle \Rightarrow \alpha \cdot \delta = \beta \cdot \gamma$ for separability. 
+
+
+\hfill
+
+A mixed 2-qubit system is separable if its density matrix can be expressed as $\rho_{AB} = \sum\limits_x p_x \rho_{A|x} \otimes \rho_{B|x}$, where $p_x \geq 0$ and $\sum_x p_x = 1$. By the PPT criterion, $\rho_{AB}$ is separable if and only if its partial transpose on $B$, obtained by transposing each $2 \times 2$ block,
+\(\rho_{AB}^{T_B} = \begin{pmatrix}
+    a & b & i & j\\
+    e & f & m & n\\
+    c & d & k & l\\
+    g & h & o & p\\
+\end{pmatrix}\) is positive semidefinite, i.e. Hermitian with nonnegative eigenvalues.
+    
+\subsection{Useful identities}
+
+ 
+Maximally mixed states: \(\frac{\mathbb{I}_n}{n}\), where $\mathbb{I}_{n}$ is the \(n \times n\) identity matrix \(
+   {\begin{pmatrix}
+    1 & 0 & \cdots & 0\\
+    0 & 1 & \cdots & 0\\
+    \vdots & \vdots & \ddots & \vdots\\
+    0 & 0 & \cdots & 1\\
+  \end{pmatrix} } \)
+
+\hfill
+
+\(\mathbb{I}_{2} = |0\rangle \langle 0| + |1\rangle \langle 1| = |+\rangle \langle +| + |-\rangle \langle -| = |+_i \rangle \langle +_i| + |-_i\rangle \langle -_i| = \sigma_x^2 = \sigma_y^2 = \sigma_z^2\)
+
+\(\mathbb{I}_{4} = |00\rangle \langle 00| + |01\rangle \langle 01| + |10\rangle \langle 10| + |11\rangle \langle 11| = |{++}\rangle \langle {++}| + |{+-}\rangle \langle {+-}| + |{-+}\rangle \langle {-+}|+ |{--}\rangle \langle {--}|\)
+
+\hfill
+
+\makebox[\linewidth]{
+\begin{tabular}{ |p{0.8cm}||p{5.6cm}|p{3.3cm}|p{3.7cm}|p{3.3cm}|  }
+ \hline
+ \multicolumn{5}{|c|}{Quantum logic gates} \\
+ \hline
+  & $H$ & $\sigma_x$ & $\sigma_y$ & $\sigma_z$\\
+ \hline
+ 01 & $\frac{1}{\sqrt{2}}(|0\rangle \langle 0| + |0\rangle \langle 1| + |1\rangle \langle 0| - |1\rangle \langle 1|)$ & $|0\rangle \langle 1| + |1\rangle \langle 0|$ & $i(|1\rangle \langle 0| - |0 \rangle \langle 1|)$ & $|0\rangle \langle 0| - |1 \rangle \langle 1|$\\
+ ${+-}$ & $|0\rangle \langle +| + |1 \rangle \langle -|$ & $|+\rangle \langle +| - |- \rangle \langle -|$ & $i(|+\rangle \langle -| - |-\rangle \langle +|)$ & $|+\rangle \langle -| + |-\rangle \langle +|$\\
+ \hline
+  & \(H = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 1\\
+    1 & -1\\
+\end{pmatrix}\) & \(\sigma_x = \begin{pmatrix}
+    0 & 1\\
+    1 & 0\\
+\end{pmatrix}\) & \(\sigma_y = \begin{pmatrix}
+    0 & -i\\
+    i & 0\\
+\end{pmatrix}\) & \(\sigma_z = \begin{pmatrix}
+    1 & 0\\
+    0 & -1\\
+\end{pmatrix}\)\\
+ \(\lambda\) & \(\lambda_1 = 1, \lambda_2 = -1\) & \(\lambda_1 = 1, \lambda_2 = -1\) & \(\lambda_1 = 1, \lambda_2 = -1\) & \(\lambda_1 = 1, \lambda_2 = -1\)\\
+ \(E_\lambda\) & \(E_{\lambda_1} = \begin{pmatrix}
+    1 + \sqrt{2}\\
+    1\\
+\end{pmatrix}, E_{\lambda_2} = \begin{pmatrix}
+    1 - \sqrt{2}\\
+    1\\
+\end{pmatrix}\) & \(E_{\lambda_1} = |+\rangle, E_{\lambda_2} = |-\rangle\) & \(E_{\lambda_1} = |+_i\rangle, E_{\lambda_2} = |{-_i}\rangle\) & \(E_{\lambda_1} = |0\rangle, E_{\lambda_2} = |1\rangle\)\\
+
+\hline
+\end{tabular}
+}
+
+\begin{tabular}{ |p{0.8cm}||p{3.22cm}|p{3.63cm}|p{3.63cm}|p{3.63cm}|  }
+ \hline
+ \multicolumn{5}{|c|}{Precomputations} \\
+ \hline
+  & 00 & 01 & 10 & 11\\
+ \hline
+ \(|xy \rangle\) & \(|00 \rangle = \begin{pmatrix}
+    1\\
+    0\\
+    0\\
+    0\\
+\end{pmatrix}\) & \(|01 \rangle = \begin{pmatrix}
+    0\\
+    1\\
+    0\\
+    0\\
+\end{pmatrix}\) & \(|10 \rangle = \begin{pmatrix}
+    0\\
+    0\\
+    1\\
+    0\\
+\end{pmatrix}\) & \(|11 \rangle = \begin{pmatrix}
+    0\\
+    0\\
+    0\\
+    1\\
+\end{pmatrix}\)\\
+ \(\langle xy|\) & \(\langle 00| = \begin{pmatrix}
+    1 & 0 & 0 & 0
+\end{pmatrix}\) & \(\langle 01| = \begin{pmatrix}
+    0 & 1 & 0 & 0
+\end{pmatrix}\) & \(\langle 10| = \begin{pmatrix}
+    0 & 0 & 1 & 0
+\end{pmatrix}\) & \(\langle 11| = \begin{pmatrix}
+    0 & 0 & 0 & 1
+\end{pmatrix}\)\\
+ \(|x \rangle \langle y|\) & \(|0 \rangle \langle 0| = \begin{pmatrix}
+    1 & 0 \\
+    0 & 0 \\
+\end{pmatrix}\) & \(|0 \rangle \langle 1| = \begin{pmatrix}
+    0 & 1 \\
+    0 & 0 \\
+\end{pmatrix}\) & \(|1 \rangle \langle 0| = \begin{pmatrix}
+    0 & 0 \\
+    1 & 0 \\
+\end{pmatrix}\) & \(|1 \rangle \langle 1| = \begin{pmatrix}
+    0 & 0 \\
+    0 & 1 \\
+\end{pmatrix}\)\\
+\hline
+  & ++ & $+-$ & $-+$ & $--$\\
+ \hline
+ \(|xy \rangle\) & \(|{++} \rangle = \frac{1}{2}\begin{pmatrix}
+    1\\
+    1\\
+    1\\
+    1\\
+\end{pmatrix}\) & \(|{+-} \rangle = \frac{1}{2}\begin{pmatrix}
+    1\\
+    -1\\
+    1\\
+    -1\\
+\end{pmatrix}\) & \(|{-+} \rangle = \frac{1}{2}\begin{pmatrix}
+    1\\
+    1\\
+    -1\\
+    -1\\
+\end{pmatrix}\) & \(|{--} \rangle = \frac{1}{2}\begin{pmatrix}
+    1\\
+    -1\\
+    -1\\
+    1\\
+\end{pmatrix}\)\\
+ \(\langle xy|\) & \(\langle {++}| = \frac{1}{2}\begin{pmatrix}
+    1 & 1 & 1 & 1
+\end{pmatrix}\) & \(\langle {+-}| = \frac{1}{2}\begin{pmatrix}
+    1 & -1 & 1 & -1
+\end{pmatrix}\) & \(\langle {-+}| = \frac{1}{2}\begin{pmatrix}
+    1 & 1 & -1 & -1
+\end{pmatrix}\) & \(\langle {--}| = \frac{1}{2}\begin{pmatrix}
+    1 & -1 & -1 & 1
+\end{pmatrix}\)\\
+ \(|x \rangle \langle y|\) & \(|+ \rangle \langle +| = \frac{1}{2}\begin{pmatrix}
+    1 & 1 \\
+    1 & 1 \\
+\end{pmatrix}\) & \(|+ \rangle \langle -| = \frac{1}{2}\begin{pmatrix}
+    1 & -1 \\
+    1 & -1 \\
+\end{pmatrix}\) & \(|- \rangle \langle +| = \frac{1}{2}\begin{pmatrix}
+    1 & 1 \\
+    -1 & -1 \\
+\end{pmatrix}\) & \(|- \rangle \langle -| = \frac{1}{2}\begin{pmatrix}
+    1 & -1 \\
+    -1 & 1 \\
+\end{pmatrix}\)\\
+\hline
+  & 0+ & $0-$ & 1+ & $1-$\\
+ \hline
+ \(|xy \rangle\) & \(|0+ \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1\\
+    1\\
+    0\\
+    0\\
+\end{pmatrix}\) & \(|0- \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1\\
+    -1\\
+    0\\
+    0\\
+\end{pmatrix}\) & \(|1+ \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0\\
+    0\\
+    1\\
+    1\\
+\end{pmatrix}\) & \(|1- \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0\\
+    0\\
+    1\\
+    -1\\
+\end{pmatrix}\)\\
+ \(\langle xy|\) & \(\langle {0+}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 1 & 0 & 0
+\end{pmatrix}\) & \(\langle {0-}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & -1 & 0 & 0
+\end{pmatrix}\) & \(\langle {1+}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 0 & 1 & 1
+\end{pmatrix}\) & \(\langle {1-}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 0 & 1 & -1
+\end{pmatrix}\)\\
+ \(|x \rangle \langle y|\) & \(|0 \rangle \langle +| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 1 \\
+    0 & 0 \\
+\end{pmatrix}\) & \(|0 \rangle \langle -| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & -1 \\
+    0 & 0 \\
+\end{pmatrix}\) & \(|1 \rangle \langle +| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 0 \\
+    1 & 1 \\
+\end{pmatrix}\) & \(|1 \rangle \langle -| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 0 \\
+    1 & -1 \\
+\end{pmatrix}\)\\
+\hline
+  & +0 & ${-0}$ & +1 & $-1$\\
+ \hline
+ \(|xy \rangle\) & \(|{+0} \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1\\
+    0\\
+    1\\
+    0\\
+\end{pmatrix}\) & \(|{-0} \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1\\
+    0\\
+    -1\\
+    0\\
+\end{pmatrix}\) & \(|{+1} \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0\\
+    1\\
+    0\\
+    1\\
+\end{pmatrix}\) & \(|{-1} \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0\\
+    1\\
+    0\\
+    -1\\
+\end{pmatrix}\)\\
+ \(\langle xy|\) & \(\langle {+0}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 0 & 1 & 0
+\end{pmatrix}\) & \(\langle {-0}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 0 & -1 & 0
+\end{pmatrix}\) & \(\langle {+1}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 1 & 0 & 1
+\end{pmatrix}\) & \(\langle {-1}| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 1 & 0 & -1
+\end{pmatrix}\)\\
+ \(|x \rangle \langle y|\) & \(|+ \rangle \langle 0| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 0 \\
+    1 & 0 \\
+\end{pmatrix}\) & \(|- \rangle \langle 0| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 0 \\
+    -1 & 0 \\
+\end{pmatrix}\) & \(|+ \rangle \langle 1| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 1 \\
+    0 & 1 \\
+\end{pmatrix}\) & \(|- \rangle \langle 1| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 1 \\
+    0 & -1 \\
+\end{pmatrix}\)\\
+\hline
+\end{tabular}
+
+\newpage
+
+\hfill
+\makebox[\linewidth]{
+\begin{tabular}{ |p{0.9cm}||p{4cm}|p{4.5cm}|p{4cm}|p{4.53cm}|  }
+ \hline
+ \multicolumn{5}{|c|}{Maximally entangled Bell states} \\
+ \hline
+  & $\Phi^+$ & $\Phi^-$ & $\Psi^+$ & $\Psi^-$\\
+ \hline
+ 01 & $\frac{00}{\sqrt{2}} + \frac{11}{\sqrt{2}}$ & $\frac{00}{\sqrt{2}} - \frac{11}{\sqrt{2}}$ & $\frac{01}{\sqrt{2}} + \frac{10}{\sqrt{2}}$ & $\frac{01}{\sqrt{2}} - \frac{10}{\sqrt{2}}$\\
+ ${+-}$ & $\frac{++}{\sqrt{2}} + \frac{--}{\sqrt{2}}$ & $\frac{+-}{\sqrt{2}} + \frac{-+}{\sqrt{2}}$ & $\frac{++}{\sqrt{2}} - \frac{--}{\sqrt{2}}$ & $\frac{-+}{\sqrt{2}} - \frac{+-}{\sqrt{2}}$\\
+ \hline
+ \(|x \rangle\) & \(|\Phi^+ \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1\\
+    0\\
+    0\\
+    1\\
+\end{pmatrix}\) & \(|\Phi^- \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1\\
+    0\\
+    0\\
+    -1\\
+\end{pmatrix}\) & \(|\Psi^+ \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0\\
+    1\\
+    1\\
+    0\\
+\end{pmatrix}\) & \(|\Psi^- \rangle = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0\\
+    1\\
+    -1\\
+    0\\
+\end{pmatrix}\)\\
+ \(\langle x|\) & \(\langle \Phi^+| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 0 & 0 & 1
+\end{pmatrix}\) & \(\langle \Phi^-| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    1 & 0 & 0 & -1
+\end{pmatrix}\) & \(\langle \Psi^+| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 1 & 1 & 0
+\end{pmatrix}\) & \(\langle \Psi^-| = \frac{1}{\sqrt{2}}\begin{pmatrix}
+    0 & 1 & -1 & 0
+\end{pmatrix}\)\\
+ \(\rho_{AB}\) & \(|\Phi^+ \rangle \langle \Phi^+| = \frac{1}{2}\begin{pmatrix}
+    1 & 0 & 0 & 1\\
+    0 & 0 & 0 & 0\\
+    0 & 0 & 0 & 0\\
+    1 & 0 & 0 & 1\\
+\end{pmatrix}\) & \(|\Phi^- \rangle \langle \Phi^-| = \frac{1}{2}\begin{pmatrix}
+    1 & 0 & 0 & -1\\
+    0 & 0 & 0 & 0\\
+    0 & 0 & 0 & 0\\
+    -1 & 0 & 0 & 1\\
+\end{pmatrix}\) & \(|\Psi^+ \rangle \langle \Psi^+| = \frac{1}{2}\begin{pmatrix}
+    0 & 0 & 0 & 0\\
+    0 & 1 & 1 & 0\\
+    0 & 1 & 1 & 0\\
+    0 & 0 & 0 & 0\\
+\end{pmatrix}\) & \(|\Psi^- \rangle \langle \Psi^-| = \frac{1}{2}\begin{pmatrix}
+    0 & 0 & 0 & 0\\
+    0 & 1 & -1 & 0\\
+    0 & -1 & 1 & 0\\
+    0 & 0 & 0 & 0\\
+\end{pmatrix}\)\\
+ \(\rho_A, \rho_B\) & \(\frac{1}{2}\begin{pmatrix}
+    1 & 0\\
+    0 & 1\\
+\end{pmatrix} = \frac{\mathbb{I}_2}{2}\) & \(\frac{1}{2}\begin{pmatrix}
+    1 & 0\\
+    0 & 1\\
+\end{pmatrix} = \frac{\mathbb{I}_2}{2}\) & \(\frac{1}{2}\begin{pmatrix}
+    1 & 0\\
+    0 & 1\\
+\end{pmatrix} = \frac{\mathbb{I}_2}{2}\) &\(\frac{1}{2}\begin{pmatrix}
+    1 & 0\\
+    0 & 1\\
+\end{pmatrix} = \frac{\mathbb{I}_2}{2}\) \\
+\hline
+\end{tabular}
+}
+
+\makebox[\linewidth]{
+\begin{tabular}{ |p{2cm}||p{2cm}|p{2cm}|p{2cm}|p{2cm}|  }
+ \hline
+ \multicolumn{5}{|c|}{Gate transformations} \\
+ \hline
+    & $|0\rangle$ & $|1\rangle$ & $|+\rangle$ & $|-\rangle$\\
+    \hline
+  $H$ & $|+\rangle$ & $|-\rangle$ & $|0\rangle$ & $|1\rangle$\\
+  $\sigma_x$ (bit) & $|1\rangle$ & $|0\rangle$ & $|+\rangle$ & $-|-\rangle$\\
+  $\sigma_y$ (both) & $i|1\rangle$ & $-i|0\rangle$ & $-i|-\rangle$ & $i|+\rangle$\\
+  $\sigma_z$ (phase) & $|0\rangle$ & $-|1\rangle$ & $|-\rangle$ & $|+\rangle$\\
+ \hline
+
+\end{tabular}
+}
+
+\makebox[\linewidth]{
+\begin{tabular}{ |p{2cm}||p{2cm}|p{2cm}|p{2cm}|p{2cm}|  }
+ \hline
+ \multicolumn{5}{|c|}{Gate transformations} \\
+ \hline
+  & $|\Phi^+\rangle$ & $|\Phi^-\rangle$ & $|\Psi^+\rangle$ & $|\Psi^-\rangle$\\
+  \hline
+ $(\sigma_x)_A \otimes \mathbb{I}_B$ & $|\Psi^+\rangle$ & $-|\Psi^-\rangle$ & $|\Phi^+\rangle$ & $-|\Phi^-\rangle$\\
+ $\mathbb{I}_A \otimes (\sigma_x)_B$ & $|\Psi^+\rangle$ & $|\Psi^-\rangle$ & $|\Phi^+\rangle$ & $|\Phi^-\rangle$\\
+ $(\sigma_z)_A \otimes \mathbb{I}_B$ & $|\Phi^-\rangle$ & $|\Phi^+\rangle$ & $|\Psi^-\rangle$ & $|\Psi^+\rangle$\\
+ $\mathbb{I}_A \otimes (\sigma_z)_B$ & $|\Phi^-\rangle$ & $|\Phi^+\rangle$ & $-|\Psi^-\rangle$ & $-|\Psi^+\rangle$\\
+ $(\sigma_x\sigma_z)_A \otimes \mathbb{I}_B$ & $-|\Psi^-\rangle$ & $|\Psi^+\rangle$ & $-|\Phi^-\rangle$ & $|\Phi^+\rangle$ \\
+ $\mathbb{I}_A \otimes (\sigma_x\sigma_z)_B$ & $|\Psi^-\rangle$ & $|\Psi^+\rangle$ & $-|\Phi^-\rangle$ & $-|\Phi^+\rangle$\\
+ $(\sigma_z\sigma_x)_A \otimes \mathbb{I}_B$ & $|\Psi^-\rangle$ & $-|\Psi^+\rangle$ & $|\Phi^-\rangle$ & $-|\Phi^+\rangle$\\
+ $\mathbb{I}_A \otimes (\sigma_z\sigma_x)_B$ & $-|\Psi^-\rangle$ & $-|\Psi^+\rangle$ & $|\Phi^-\rangle$ & $|\Phi^+\rangle$\\
+ \hline
+
+\end{tabular}
+}
+
+\makebox[\linewidth]{
+\begin{tabular}{ |p{1.8cm}||p{6cm}|p{9.7cm}|  }
+ \hline
+ \multicolumn{3}{|c|}{Tripartite states} \\
+ \hline
+    & $\text{GHZ}_3$ & $\text{W}_3$\\
+    \hline
+ 01 & $\frac{000}{\sqrt{2}} + \frac{111}{\sqrt{2}}$ & $\frac{001}{\sqrt{3}} + \frac{010}{\sqrt{3}} + \frac{100}{\sqrt{3}}$\\
+ $+-$ & $\frac{+++}{2} + \frac{+--}{2} + \frac{-+-}{2} + \frac{--+}{2}$ & \\
+ \hline
+ $\text{tr}_E(\rho_{ABE})$ & $\rho_{AB} = \frac{1}{2}(|00\rangle \langle 00| + |11\rangle \langle 11|)_{AB} $& $\rho_{AB} = \frac{1}{3}(|00\rangle \langle 00| + |01\rangle \langle 01| + |01\rangle \langle 10| + |10\rangle \langle 01| + |10\rangle \langle 10|)_{AB}$\\
+  $\text{tr}_{AB}(\rho_{ABE})$ & $\rho_E = \frac{\mathbb{I}_E}{2}$ & $\rho_E = \frac{1}{3}(2|0\rangle \langle 0| + |1\rangle \langle 1|)_{E}$\\
+  \hline
+  Theory & $\rho_{AB}$ is classical and separable; $\rho_E$ is maximally mixed. & $\rho_{AB}$ is entangled; $\rho_E$ is classical.\\
+ \hline
+
+\end{tabular}
+}
+
+\newpage
+
+\section{Measurements}
+\subsection{Density matrices}
+A density matrix $\rho$ describes the quantum state of a physical system, including pure states and statistical mixtures of quantum states. Mixedness and entanglement are distinct properties: even a single qubit can be mixed, and a pure state of multiple qubits can be entangled.
+
+\hfill
+
+A density matrix must fulfill the following:
+\begin{enumerate}
+  \item Positive semi-definite, i.e. Hermitian and nonnegative eigenvalues
+  \item Unit trace, i.e. $\text{tr}(\rho) = 1$
+\end{enumerate}
+
+If a device prepares state $|\psi_x \rangle$ with probability $p_x$, the density matrix describing the state is defined as $\rho = \sum_x p_x |\psi_x \rangle \langle \psi_x|$.
+
+\hfill
+
+A density matrix describes a pure state if and only if:
+
+\begin{enumerate}
+    \item It can be written as an outer product of a state vector $|\psi \rangle$ with itself, i.e. $\rho = |\psi \rangle \langle \psi |$
+    \item It is a projection, i.e. its eigenvalues must be either $0$ or $1$.
+    \begin{enumerate}
+        \item By extension of being a projection, it is idempotent and has purity one, i.e. 
+        
+        $\rho = \rho^2, \text{ tr}(\rho) = \text{tr}(\rho^2) = 1$
+    \end{enumerate}
+\end{enumerate}
+
+A density matrix describes a classical state if and only if it is a diagonal matrix $\rho = \sum_x p_x |x\rangle \langle x|$. For a single qubit in the computational basis, the only pure classical states are $|0\rangle \langle 0|$ and $|1 \rangle \langle 1|$.
+
+\hfill
+
+A density matrix describes a classical-quantum state (i.e. a partially classical and partially quantum state) if it has the form $\rho_{CQ} = \sum_x p_x (|x \rangle \langle x|)_C \otimes \rho_x^Q$, where $C$ is the classical subsystem and $Q$ is the quantum subsystem. 
+
+\subsection{POVMs}
+Measurements on quantum states can be described mathematically as positive operator-valued measures, or POVMs. A POVM on $\mathbb{C}^n$ is a set of positive semidefinite matrices $\{M_x\}_{x \in X}$ such that $\sum_x M_x = \mathbb{I}_n$. Measurement in an orthonormal basis is a special case of a POVM.
+
+\hfill
+
+A density matrix $\rho$ allows for the calculation of the probabilities of any outcomes of any POVM $M_x$ performed upon this system, using the Born rule: $p_x = \text{tr}(\rho M_x)$. Due to the cyclicity of the trace operator, if the system is a pure state, $p_x = \text{tr}(|\psi\rangle \langle \psi|M_x) = \text{tr}(\langle \psi |M_x|\psi \rangle) = \langle \psi |M_x|\psi \rangle$ as the trace of a scalar (in this case, an inner product) is simply the scalar itself.
+
+\hfill
+
+Let Alice and Bob share a state $\rho_{AB}$. After Alice performs a measurement described by a POVM $\{M_x\}$, she obtains a classical outcome $x$ with probability $p_x = \text{tr}[\rho_{AB}(M_x \otimes \mathbb{I}_B)]$. For $p_x > 0$, Bob's resulting post-measurement state is given by $\rho_{B|x} = \frac{\text{tr}_A[(\sqrt{M_x} \otimes \mathbb{I}_B)\rho_{AB}(\sqrt{M_x} \otimes \mathbb{I}_B)]}{p_x} = \frac{\text{tr}_A[(M_x \otimes \mathbb{I}_B)\rho_{AB}]}{p_x}$. Bob is idle during Alice's measurement, hence $M_x$ is tensored with $\mathbb{I}_B$, and Alice's subsystem is traced out to obtain Bob's conditional state.
+
+\hfill
+
+\newpage
+
+Example 1: Alice and Bob share $\rho_{AB} = |\Phi^+\rangle \langle \Phi^+|$. Alice measures in the computational basis $\{|0\rangle, |1\rangle\}$. The probabilities of the outcomes are given by the Born rule: $p_x = \text{tr}(\rho_{AB}(|x\rangle \langle x| \otimes \mathbb{I}_B)) = \frac{1}{2}$ for $x \in \{0, 1\}$. Bob's resulting post-measurement states are $\rho_{B|0} = \frac{\text{tr}_A(\frac{1}{2}|00\rangle \langle 00|)}{\frac{1}{2}} = |0\rangle \langle 0|$ and $\rho_{B|1} = \frac{\text{tr}_A(\frac{1}{2}|11\rangle \langle 11|)}{\frac{1}{2}} = |1\rangle \langle 1|$. Hence Bob always obtains the same outcome $x$ as Alice when he also measures in the computational basis.
+
+\hfill
+
+Example 2: Alice and Bob share $\rho_{AB} = \frac{1}{2}(|0\rangle \langle 0|_A \otimes |1\rangle \langle 1|_B + |+\rangle \langle +|_A \otimes |-\rangle \langle -|_B)$. A simultaneous measurement is performed on both qubits in the computational basis $\{|0\rangle, |1\rangle\}$. The probability of the outcomes are then: 
+
+\begin{enumerate}
+    \item $p_{A = |0\rangle, B = |0\rangle} = \frac{1}{2}(1 \cdot 0 + \frac{1}{2} \cdot \frac{1}{2}) = \frac{1}{8}$
+    \item $p_{A = |0\rangle, B = |1\rangle} = \frac{1}{2}(1 \cdot 1 + \frac{1}{2} \cdot \frac{1}{2}) = \frac{5}{8}$
+    \item $p_{A = |1\rangle, B = |0\rangle} = \frac{1}{2}(0 \cdot 0 + \frac{1}{2} \cdot \frac{1}{2}) = \frac{1}{8}$
+    \item $p_{A = |1\rangle, B = |1\rangle} = \frac{1}{2}(0 \cdot 1 + \frac{1}{2} \cdot \frac{1}{2}) = \frac{1}{8}$
+\end{enumerate}
+
+\subsection{Uncertainty \& randomness extraction}
+
+The probability of guessing is always taken to be the best guess out of all the guesses $p_{\text{guess}}(X) = \text{max}_x p_x$. The minimum entropy represents the uncertainty of the outcome, defined by $H_{\text{min}}(X) = -\log_2(p_{\text{guess}}(X))$. These two share an inverse relationship: the higher the probability of guessing, the lower the minimum entropy and therefore lower uncertainty.
+
+\hfill
+
+The conditional minimum entropy $H_{\text{min}}(X|Q)$ of a classical-quantum state $\rho_{CQ} = \sum_x p_x (|x \rangle \langle x|)_C \otimes \rho_x^Q$ is defined through the conditional guessing probability $p_{\text{guess}}(X | Q) = \text{max}_{\{M_x\}_x} \sum\limits_x p_x \text{tr}(M_x\rho_x^Q)$.
+
+\hfill
+
+For any POVM $\{M_x\}$ and any quantum state $\rho_x^Q$, we have $\text{tr}(M_x\rho_x^Q) \leq \lambda_{\text{max}}(\rho_x^Q)\text{tr}(M_x) \leq \text{tr}(M_x)$. Then, $\sum\limits_x p_x \text{tr}(M_x\rho_x^Q) \leq \sum\limits_x p_x \text{tr}(M_x) \leq \text{max}_x p_x \sum_x \text{tr}(M_x) = \text{max}_x p_x \text{tr}(\sum_x M_x) =  \text{max}_x p_x \text{tr}(\mathbb{I}_Q) = \text{max}_x p_x |Q|$. 
+
+\hfill
+
+Therefore, $p_{\text{guess}}(X | Q) = \text{max}_{\{M_x\}_x} \sum\limits_x p_x \text{tr}(M_x\rho_x^Q) \leq \text{max}_x p_x |Q|$.
+
+$ \Rightarrow H_{\text{min}}(X|Q) = -\log_2(p_{\text{guess}}(X|Q)) \geq -\log_2(\text{max}_x p_x |Q|) = -\log_2(\text{max}_x p_x) - \log_2|Q| = H_{\text{min}}(X) - \log_2|Q|$.
+
+\hfill
+
+If $X$ and $Q$ are independent, $\rho_{XQ} = \rho_X \otimes \rho_Q$, so $H_{\text{min}}(X|Q) = H_{\text{min}}(X) = H_{\text{min}}(XQ) - H_{\text{min}}(Q)$, where $H_{\text{min}}(Q) = -\log_2\lambda_{\text{max}}(\rho_Q)$.
+
+\subsection{Quantum channels}
+A quantum channel $\mathcal{N}$ from $n$ qubits to $m$ qubits is a completely positive trace-preserving (CPTP) linear map from operators on $(\mathbb{C}^2)^{\otimes n}$ to operators on $(\mathbb{C}^2)^{\otimes m}$. It can be implemented by preparing an ancillary system, applying a unitary operation and tracing out unwanted subsystems.
+
+\hfill
+
+Quantum depolarizing channels are often used for state sharing. They are completely-positive trace preserving (CPTP) maps that model external noise affecting the $n$-qubit quantum transmission, given by $\mathcal{N}_\epsilon(\rho) = (1 - \epsilon)\rho + \frac{\epsilon\mathbb{I}}{2^n}\text{tr}(\rho)$, $\epsilon \in [0, 1]$. 
+
+\hfill
+
+Suppose Alice sends one half of $|\Phi^+\rangle$ to Bob through the depolarizing channel. The joint state becomes $\rho'_{AB} = (1-\epsilon)|\Phi^+\rangle\langle\Phi^+| + \epsilon\frac{\mathbb{I}_4}{4}$. Bob's reduced state remains $\rho'_B = \text{tr}_A(\rho'_{AB}) = (1-\epsilon)\frac{\mathbb{I}_2}{2} + \epsilon\frac{\mathbb{I}_2}{2} = \frac{\mathbb{I}_2}{2}$, even though the shared correlations and entanglement may deteriorate.
+
+\newpage
+
+\section{One-time pad}
+
+\subsection{Classical}
+
+Recall the classical one-time pad to be the following encryption and decryption scheme: 
+\[
+c = m \oplus k
+\]\[
+m = c \oplus k
+\]
+
+where $c$ is the ciphertext, $m$ is the plaintext and $k$ is a uniformly random secret key of the same length as $m$, independent of $m$ and used only once. The following truth table is obtained for each bit under observation: 
+
+\begin{center}
+    \begin{tabular}{c|c|c}
+    $m$ & $k $& $c$\\
+    0 & 0 & 0\\
+    0 & 1 & 1\\
+    1 & 0 & 1\\
+    1 & 1 & 0
+    \end{tabular}
+\end{center}
+
+The one-time pad is correct due to the reversibility of the encryption: 
+
+\((m \oplus k) \oplus k = c \oplus k = m \text{ and } (c \oplus k) \oplus k = m \oplus k = c\).
+
+\hfill
+
+The probability of guessing the ciphertext given the n-bit length plaintext is given by
+
+\(\text{Pr}(C = c | M = m) = \text{Pr}(K \oplus M = c | M = m) = \text{Pr}(K \oplus m = c) = \text{Pr}(K = m \oplus c) = \text{Pr}(K = k) = (\frac{1}{2})^n\).
+
+\hfill
+
+The probability of guessing the plaintext given the ciphertext is then given by
+
+\(\text{Pr}(M = m | C = c) = \frac{\text{Pr}(C = c | M = m) \cdot \text{Pr}(M = m)}{\text{Pr}(C = c)} = \frac{\text{Pr}(K = k) \cdot \text{Pr}(M = m)}{\text{Pr}(K = k)} = \text{Pr}(M = m)\).
+
+\hfill
+
+This is because the secret key is uniformly random generated, and without knowledge of the key, the ciphertext gives no information about the plaintext, and vice-versa. This proves the perfect secrecy of the one-time pad.
+
+\subsection{Quantum}
+
+The quantum one-time pad encrypts arbitrary qubit states, including $\{|0\rangle, |1\rangle, |+\rangle, |-\rangle\}$. To randomize the bit and phase of the qubit, apply the Pauli X and Z gates according to two independent uniformly random secret key bits, used only once. We then arrive at the following encryption and decryption scheme:
+
+\[
+     |c \rangle = \sigma_x^{k_1} \sigma_z^{k_2} |m \rangle
+\]
+
+\[
+     |m \rangle = \sigma_z^{k_2} \sigma_x^{k_1} |c \rangle
+\]
+
+where $|c\rangle$ is a ciphertext qubit, $|m\rangle$ is a plaintext qubit and $(k_1, k_2) \in \{0, 1\}^2$.
+
+\hfill
+
+Eve will only see the maximally mixed state averaged out across the four permutations of ($k_1$, $k_2$), given by:
+
+$\frac{1}{4} \sum\limits_{k_1, k_2 \in \{0, 1\}} \sigma_x^{k_1}\sigma_z^{k_2}|m\rangle \langle m|\sigma_z^{k_2}\sigma_x^{k_1} = \frac{\mathbb{I}}{2}$, and she cannot gain any information about $|m\rangle \langle m|$. The same identity holds for any single-qubit density matrix $\rho$ in place of $|m\rangle \langle m|$.
+
+\newpage
+
+\section{Quantum money}
+
+A quantum money scheme is a protocol that creates and verifies quantum banknotes that are resistant to forgery. Its security exploits the no-cloning theorem, while practical implementation is challenging due to decoherence and limited quantum memory lifetimes.
+
+\subsection{No-cloning theorem}
+
+Suppose there is a unitary operator $C$ and a fixed normalized blank state $|\psi\rangle_B$ such that for every normalized state $|\phi\rangle_A$, $C(|\phi \psi\rangle_{AB}) = |\phi \phi\rangle_{AB}$. $C$ would clone the arbitrary qubit $|\phi\rangle_A$.
+
+\hfill
+
+Since $C$ is unitary, $C^{\dagger}C = \mathbb{I}$. Then, 
+
+\[
+    \langle \phi_1|\phi_2 \rangle = \langle \phi_1|\phi_2 \rangle \langle \psi|\psi \rangle
+\]
+
+\[
+    = \langle \phi_1 \psi|\phi_2 \psi \rangle = \langle \phi_1 \psi|C^{\dagger} C|\phi_2 \psi \rangle
+\]
+
+\[
+    = \langle \phi_1 \phi_1|\phi_2 \phi_2 \rangle = (\langle \phi_1 | \phi_2 \rangle)^2
+\]
+
+Taking absolute values gives $|\langle \phi_1 | \phi_2 \rangle| \in \{0, 1\}$, so the two states must be orthogonal or identical up to global phase. This is not true for arbitrary pairs of quantum states. Therefore, there does not exist a universal $C$ that can perfectly clone an arbitrary quantum state.
+
+\hfill
+
+The no-cloning theorem prevents perfect universal cloning, but does not rule out approximate cloning or probabilistic counterfeiting. A quantum money scheme therefore requires a separate security analysis.
+
+\subsection{Wiesner's scheme}
+
+The bank needs to perform two procedures:
+
+\begin{enumerate}
+    \item Produce quantum bills. Similar to classical bank notes, a serial number $\$$ is selected arbitrarily. Then, two bitstrings $x, \theta \in \{0, 1\}^n$ are uniformly random generated. The bank stores these strings as a private key $k = (x, \theta)$ and creates the quantum state $|\psi \rangle_{\$} = \bigotimes\limits_{i = 1}^n H^{\theta_i}|x_i\rangle$.
+    \item Verify the legitimacy of quantum bills. The bank receives $|\psi \rangle_{\$}$ as defined in the production procedure. As $(\bigotimes\limits_{i = 1}^n H^{\theta_i})^2 = \mathbb{I}_{2^n}$, the bank will measure $\bigotimes\limits_{i = 1}^n H^{\theta_i} |\psi \rangle_{\$} = |x \rangle_{\$}$ in the computational basis to produce outcome $\hat{x}$. If $\hat{x} = x$, the quantum bill is accepted.
+\end{enumerate}
+
+Effectively, the quantum bills contain a series of isolated two-state quantum systems represented by $|\psi \rangle_{\$}$. The key $k = (x, \theta)$ is used to obtain all the polarizations of these systems. The quantum bills only have the serial number $\$$ public while the key is kept private by the bank.
+
+\subsubsection{Security}
+
+Consider the single qubit version of Wiesner's scheme, i.e. $x, \theta \in \{0, 1\}$. Then, $|\psi \rangle_{\$} \in \{|0\rangle, |1\rangle, |+\rangle, |-\rangle\}$. The counterfeiter Charlie does not know which state $|\psi \rangle_{\$}$ is, and has to return a two-qubit system $\rho$ that maximizes the verification success rate. Overall, the success probability that Charlie has against the scheme is then the average of the four possible outcomes \(p_{\text{success}} = \frac{1}{4}\sum\limits_{i \in \{0,1,+,-\}} \langle ii|\rho_i|ii\rangle\). 
+
+\hfill
+
+\newpage
+
+Charlie has two main attacks against Wiesner's scheme:
+
+\begin{enumerate}
+    \item Measure and prepare: To compute \(p_{\text{success}} = \frac{1}{4}\sum\limits_{i \in \{0,1,+,-\}} \langle ii|\rho_i|ii\rangle = \frac{1}{4}(\langle 00|\rho_0|00\rangle + \langle 11|\rho_1|11\rangle + \langle {++}|\rho_+|{++}\rangle + \langle {--}|\rho_-|{--}\rangle)\), Charlie must first produce a quantum channel that maps the input state $|x\rangle \langle x|$ to the two-qubit system $\rho_x$ that he will use. 
+    \hfill
+    
+To measure $|\psi \rangle_{\$}$, Charlie chooses a real orthonormal basis $\{b_0, b_1\} = \{\alpha|0\rangle + \beta|1\rangle, \beta|0\rangle - \alpha|1\rangle\}$, where $\alpha, \beta \in \mathbb{R}$ and $\alpha^2+\beta^2=1$. He returns two copies of the measured basis state. For input $|x\rangle$, the channel is $|x\rangle \langle x| \mapsto \rho_x \coloneq \sum\limits_{X \in \{0,1\}} |b_{XX}\rangle \langle b_{XX}|p_{X|x}$, where $|b_{XX}\rangle=|b_X\rangle\otimes|b_X\rangle$ and $p_{X|x}=|\langle b_X|x\rangle|^2$ is the probability of outcome $X$ given input $|x\rangle$.
+    He can then compute the following:
+    \begin{enumerate}
+        \item $\langle 00|\rho_0|00\rangle = \sum_{X\in\{0,1\}} |\langle b_X|0\rangle|^6 = |\alpha|^6 + |\beta|^6$
+        \item $\langle 11|\rho_1|11\rangle = \sum_{X\in\{0,1\}} |\langle b_X|1\rangle|^6 = |\beta|^6 + |\alpha|^6$
+        \item $\langle {++}|\rho_+|{++}\rangle = \sum_{X\in\{0,1\}} |\langle b_X|+\rangle|^6 = \frac{|\alpha+\beta|^6}{8} + \frac{|\alpha-\beta|^6}{8}$
+        \item $\langle {--}|\rho_-|{--}\rangle = \sum_{X\in\{0,1\}} |\langle b_X|-\rangle|^6 = \frac{|\alpha+\beta|^6}{8} + \frac{|\alpha-\beta|^6}{8}$
+    \end{enumerate}
+
+Finally, $p_{\text{success}} = \frac{|\alpha|^6}{2} + \frac{|\alpha+\beta|^6}{16} + \frac{|\alpha-\beta|^6}{16} + \frac{|\beta|^6}{2} = \frac{5}{8}(\alpha^2+\beta^2)^3 = \frac{5}{8}$. Every real orthonormal basis achieves this probability for this particular measure-and-prepare strategy; this does not establish optimality over all measure-and-prepare channels.
+
+    \item Cloning: Charlie attempts to clone $|\psi \rangle_{\$}$ using a CPTP map $T(|\psi\rangle \langle \psi|) = A_1|\psi\rangle \langle \psi|A_1^\dagger + A_2|\psi\rangle \langle \psi|A_2^\dagger$, where $(A_1, A_2)$ are valid Kraus operators. The operators must fulfill \(A_1^\dagger A_1 + A_2^\dagger A_2 = \mathbb{I}\). For a fixed input, the probability of success is given by $p_{\text{success}} = \langle \psi | \langle \psi | T(|\psi \rangle \langle \psi|)|\psi \rangle |\psi \rangle$. This is maximized for the Kraus operators $(\frac{1}{\sqrt{12}}\begin{pmatrix}
+        3 & 0\\
+        0 & 1\\
+        0 & 1\\
+        1 & 0
+    \end{pmatrix}, \frac{1}{\sqrt{12}}\begin{pmatrix}
+        0 & 1\\
+        1 & 0\\
+        1 & 0\\
+        0 & 3
+    \end{pmatrix})$ with an optimal average success probability of $\frac{3}{4}$.
+\end{enumerate}
+
+\newpage
+
+\section{Quantum information \& communication}
+
+\subsection{Quantum secret sharing}
+
+Suppose there exists a private key $k$. $k$ needs to be partitioned amongst several parties such that its partitions $k_1, k_2, ..., k_n$ are ambiguous individually, yet the union of these partitions allows for the recovering of $k$.
+
+\hfill
+
+A trivial classical secret sharing scheme amongst two parties, Alice and Bob, would be to use the one-time pad. Uniformly random generate a plaintext $m$, then give Alice $m$ and Bob the ciphertext $m \oplus k = c$. In this case, neither the plaintext nor the ciphertext reveal any information about the key on their own, so Alice and Bob are ignorant about $k$, but together they can recover $k$. 
+
+\hfill
+
+In similar fashion, the same can be performed using the maximally entangled states. Given that the subsystems of each of the Bell states are simply the maximally mixed state $\frac{\mathbb{I}}{2}$, if Alice and Bob are each given one of the two qubits from a Bell state, they cannot locally distinguish  from their own system $A$ or $B$ which of the four Bell states was used.
+
+\hfill
+
+Extending this to three parties, Alice, Bob and Charlie, one secret bit can be encoded in $|\text{GHZ}_3^\pm\rangle = \frac{1}{\sqrt{2}}(|000\rangle \pm |111\rangle)$. The individual subsystems are all $\frac{\mathbb{I}_2}{2}$, and the paired subsystems are all $\frac{1}{2}(|00\rangle \langle 00| + |11\rangle \langle 11|)$, independent of the encoded bit. All three parties together can distinguish the two orthogonal GHZ states.
+
+\subsection{Quantum teleportation}
+
+The no-cloning theorem forbids the copying of arbitrary quantum states. As such, Alice needs a method to send Bob her quantum state. In fact, Alice can prepare her own state $\rho_A$ on Bob's side using two classical bits and a classical channel, provided that Alice and Bob already share one maximally entangled qubit pair. 
+
+\hfill
+
+Measuring an unknown qubit in a chosen orthonormal basis and preparing a new qubit in the measured state cannot reproduce every possible input state, since the measurement generally disturbs the state and reveals only the measurement outcome.
+
+\hfill
+
+Instead, what Alice could do is the following quantum teleportation scheme:
+
+\begin{enumerate}
+    \item Alice holds the teleportable state $|\psi\rangle_T = \alpha|0\rangle + \beta|1\rangle$ and shares $|\Phi^+\rangle_{AB}$ with Bob. The joint state of all three qubits is then given by $|\theta\rangle_{TAB} = |\psi\rangle_T \otimes |\Phi^+\rangle_{AB} = \frac{1}{\sqrt{2}}(\alpha|000\rangle + \beta|100\rangle + \alpha|011\rangle + \beta|111\rangle)_{TAB}$.
+    \item Observe that the joint state can be written as $|\theta\rangle_{TAB} = \frac{1}{\sqrt{2}}(\alpha|000\rangle + \beta|100\rangle + \alpha|011\rangle + \beta|111\rangle)_{TAB}$
+    
+    $ = \frac{1}{2}(\alpha(|\Phi^+\rangle + |\Phi^-\rangle)|0\rangle + \beta(|\Psi^+\rangle - |\Psi^-\rangle)|0\rangle + \alpha(|\Psi^+\rangle + |\Psi^-\rangle)|1\rangle + \beta(|\Phi^+\rangle - |\Phi^-\rangle)|1\rangle)$
+    
+    = $\frac{1}{2}(|\Phi^+\rangle(\alpha|0\rangle + \beta|1\rangle) + |\Phi^-\rangle(\alpha|0\rangle - \beta|1\rangle) + |\Psi^+\rangle(\beta|0\rangle + \alpha|1\rangle) + |\Psi^-\rangle(-\beta|0\rangle + \alpha|1\rangle))$.
+    \item If Alice measures in the Bell basis, Bob's qubit is then $\{\alpha|0\rangle + \beta|1\rangle, \alpha|0\rangle - \beta|1\rangle, \beta|0\rangle + \alpha|1\rangle, -\beta|0\rangle + \alpha|1\rangle\}$ respectively. Alice sends this measurement outcome which is encoded using two classical bits.
+
+    \item To turn his qubit into $|\psi\rangle_T = \alpha|0\rangle + \beta|1\rangle$, Bob needs to apply the respective unitary transformations $\{\mathbb{I}, \sigma_z, \sigma_x, \sigma_z\sigma_x\}$ depending on Alice's measurement outcome.
+\end{enumerate}
+
+This should not be interpreted as converting Alice's arbitrary quantum state into a sequence of classical bits which Bob then uses to reconstruct Alice's original state, as this violates the no-cloning theorem: if it were possible to convert a qubit into classical bits, then a qubit would be easy to copy (since classical bits are trivially copyable). Rather, Alice's quantum state is first destroyed, and an exact replica is created by Bob.
+
+\newpage
+
+\subsection{Superdense coding}
+
+Instead of a classical channel, suppose Alice now only has a quantum channel that she can use to share two classical bits with Bob using a single qubit.
+
+\hfill
+
+Alice's first idea was to encode her uniformly random generated two classical bits into her preparation of one of the four states $\in \{|0\rangle, |1\rangle, |+\rangle, |-\rangle\}$ and then send this qubit to Bob. Bob creates a POVM with four operators $\{M_0, M_1, M_+, M_-\}$ such that $p_{\text{guess}} = \frac{1}{4} \sum\limits_{x \in \{0, 1, +, -\}} \langle x | M_x | x \rangle$ is maximized.
+
+Unfortunately, Bob's best guess is still only $p_{\text{guess}} = \frac{1}{2}$ when $\{M_0, M_1, M_+, M_-\} = \{|0\rangle \langle 0|, |1\rangle \langle 1|, 0, 0\}$. A different scheme is needed to achieve the communication with certainty:
+
+\begin{enumerate}
+    \item Alice shares $|\Phi^+\rangle_{AB}$ with Bob.
+    \item Depending on her uniformly random generated two classical bits $(b_1, b_2) \in \{0, 1\}^2$, Alice applies one of the four unitary transformations $\{\mathbb{I}, \sigma_z, \sigma_x, \sigma_z\sigma_x\}$ to her qubit and sends it to Bob.
+    \item Bob now has the qubit pair state $\frac{1}{\sqrt{2}}((\sigma_z^{b_1}\sigma_x^{b_2}|0\rangle_A)\otimes |0\rangle_B + (\sigma_z^{b_1}\sigma_x^{b_2}|1\rangle_A)\otimes |1\rangle_B)$. The possible values for this state are simply the four Bell states.
+    \item Bob measures his state in the Bell basis, and depending on the outcome $\{\Phi^+, \Phi^-, \Psi^+, \Psi^-\}$, he can discern $b_1$ and $b_2$.
+\end{enumerate}
+
+Furthermore, observe that if the shared Bell pair is trusted and Eve only intercepts the qubit sent from Alice to Bob, she cannot recover information about $b_1$ or $b_2$. The subsystem sent by Alice after applying the unitary transformation is of the form $\frac{1}{2}(U|0\rangle \langle 0|U^\dagger + U|1\rangle \langle 1|U^\dagger) = U\frac{1}{2}(|0\rangle \langle 0| + |1\rangle \langle 1|)U^\dagger = U\frac{\mathbb{I}}{2}U^\dagger = \frac{\mathbb{I}}{2}$. Eve only sees the maximally mixed state.
+
+\newpage
+
+\section{Quantum games}
+
+\subsection{Bipartite guessing game}
+
+Suppose two parties, Alice and Eve, play the following game:
+
+\begin{enumerate}
+    \item Eve prepares a qubit in an arbitrary state $\rho_A$ and sends it to Alice.
+    \item Alice chooses a random bit $b \in \{0, 1\}$.
+    \item Alice measures $\rho_A$ in the basis $b == 0$ ? $\{|0\rangle, |1\rangle\} : \{|+\rangle, |-\rangle\}$.
+    \item Alice obtains a measurement outcome $x \in \{0, 1\}$ and announces $b$.
+    \item Eve wins if she can guess $x$.
+\end{enumerate}
+
+Eve's guessing probability is given by $p_{\text{guess}}(x | b) = \frac{1}{2}(p_{\text{guess}}(x | b = 0) + p_{\text{guess}}(x | b = 1))$. By symmetry, to maximize over the state $\rho_A$ and Eve's guesses, it suffices to consider guessing $x=0$ in both bases: $p_{\text{guess}}(x | b) = \frac{1}{2}\text{tr}(\rho_A(|0\rangle \langle 0| + |+\rangle \langle +|))$.
+
+\hfill
+
+The expression is maximized when $\rho_A = |v\rangle\langle v|$, where $|v\rangle$ is the normalized eigenvector of $M = |0\rangle\langle 0| + |+\rangle\langle +| = \frac{1}{2}\begin{pmatrix}
+    3 & 1\\
+    1 & 1\\
+\end{pmatrix}$ corresponding to its largest eigenvalue $\lambda_{\text{max}} = 1 + \frac{1}{\sqrt{2}}$. Solving $M|v\rangle = \lambda_{\text{max}}|v\rangle$ gives $|v\rangle = \cos\frac{\pi}{8}|0\rangle + \sin\frac{\pi}{8}|1\rangle$, so $\rho_A = \frac{1}{4}\begin{pmatrix}
+    2 + \sqrt{2} & \sqrt{2}\\
+    \sqrt{2} & 2 - \sqrt{2}\\
+\end{pmatrix}$ and $p_{\text{guess}}(x | b) = \frac{\lambda_{\text{max}}}{2} = \frac{1}{2} + \frac{1}{2\sqrt{2}}$.
+
+\hfill
+
+Furthermore, if Eve is allowed to produce an arbitrary state $\rho_{AE}$ and sends only the subsystem $\rho_A$ to Alice, she can always guess perfectly if $\rho_{AE}$ is maximally entangled. This produces two major conclusions:
+
+\begin{enumerate}
+    \item Uncertainty principle: Without quantum side information, Eve cannot perfectly predict the outcomes of both incompatible measurements. There does not exist a single-qubit state that provides a deterministic outcome in both the computational and Hadamard bases.
+    \item Monogamy of entanglement: If Alice and Bob share a pure maximally entangled state, their joint state is uncorrelated with Eve. Eve then cannot predict either party's individual outcome better than random guessing in these bases.
+\end{enumerate}
+
+Suppose Alice wants to hide her measurement outcome from Eve when they share $|\Phi^+\rangle$. She secretly chooses a random local unitary $U_A$ after generating $b$ but before measuring. Their joint state for a fixed $U_A$ is $|\Phi^+\rangle_U = (U_A \otimes \mathbb{I}_E)|\Phi^+\rangle$. A fixed local unitary preserves entanglement, and if Eve knows $U_A$, she can still guess perfectly by applying $U_A^*$ to her qubit. Secret randomization instead hides whether the outcomes are correlated or anticorrelated:
+
+\begin{enumerate}
+    \item If $U \in \{\mathbb{I}, \sigma_z, \sigma_x, \sigma_z\sigma_x\}$, Alice can do the following:
+    \begin{enumerate}
+        \item If $b = 0$, $U \coloneq \begin{cases}
+  \mathbb{I} & \text{with }p=\frac{1}{2} \Rightarrow |\Phi^+\rangle_U = |\Phi^+\rangle\\    
+  \sigma_x & \text{with }p=\frac{1}{2} \Rightarrow |\Phi^+\rangle_U = |\Psi^+\rangle
+\end{cases}$
+        \item If $b = 1$, $U \coloneq \begin{cases}
+  \mathbb{I} & \text{with }p=\frac{1}{2} \Rightarrow |\Phi^+\rangle_U = |\Phi^+\rangle\\
+  \sigma_z & \text{with }p=\frac{1}{2} \Rightarrow |\Phi^+\rangle_U = |\Phi^-\rangle
+\end{cases}$
+    \end{enumerate}
+    Averaging over the secret random choice of $U$, Eve's conditional states for either outcome are identical: $\rho_{E|x=0,b} = \rho_{E|x=1,b} = \frac{\mathbb{I}_2}{2}$. Since $x$ is uniform, Eve cannot distinguish the outcomes and $p_{\text{guess}}(x | b) = \frac{1}{2}$.
+\newpage
+    \item If $U \in \{\mathbb{I}, \sigma_x\sigma_z\}$, $U \coloneq \begin{cases}
+  \mathbb{I} & \text{with }p=\frac{1}{2} \Rightarrow |\Phi^+\rangle_U = |\Phi^+\rangle\\    
+  \sigma_x\sigma_z & \text{with }p=\frac{1}{2} \Rightarrow |\Phi^+\rangle_U = -|\Psi^-\rangle
+\end{cases}$
+
+    Averaging over the secret random choice of $U$, Eve's conditional states for either outcome are identical: $\rho_{E|x=0,b} = \rho_{E|x=1,b} = \frac{\mathbb{I}_2}{2}$. Since $x$ is uniform, Eve cannot distinguish the outcomes and $p_{\text{guess}}(x | b) = \frac{1}{2}$.
+\end{enumerate}
+
+\subsection{CHSH game}
+
+\subsubsection{Classical}
+
+Suppose three parties, Alice, Bob and Charlie, play the following non-local game:
+\begin{enumerate}
+    \item Charlie sends two uniformly random generated bits $x$ and $y$ to Alice and Bob respectively.
+    \item Alice and Bob will announce their individual bits $a$ and $b$ to Charlie.
+    \item Alice and Bob win the game if and only if $x$ \& $y = a \oplus b$.
+\end{enumerate}
+
+The following truth table is obtained for $x$ \& $y$:
+
+\begin{center}
+    \begin{tabular}{c|c|c}
+    $x$ & $y $& $x$ \& $y$\\
+    0 & 0 & 0\\
+    0 & 1 & 0\\
+    1 & 0 & 0\\
+    1 & 1 & 1
+    \end{tabular}
+\end{center}
+
+Since the game is non-local, Alice and Bob cannot communicate. Then, observe that the announced bits $a$ and $b$ are simply functions that can be defined as $a = f_{SC}(x)$ and $b = g_{SC}(y)$, where $f_{SC}$ and $g_{SC}$ are a map based on a shared classical strategy $SC$ between Alice and Bob made prior to the starting of the game to help them determine which are the outputs that would give them the highest chance to win the game. Alice and Bob can easily determine that the strategy would be to simply always output $a = b = 0$ which gives them $p_{\text{win}} = \frac{3}{4} = 75\%$.
+
+\subsubsection{Quantum}
+
+Suppose that Alice and Bob are allowed to use a quantum strategy $SQ$, which involves choosing their optimal measurement bases prior to the start of the game. The game is now:
+\begin{enumerate}
+    \item Alice shares $|\Phi^+\rangle_{AB}$ with Bob.
+    \item Charlie sends two uniformly random generated bits $x$ and $y$ to Alice and Bob respectively.
+    \item Alice measures $\rho_A$ in the basis $x == 0$ ? $\{|0\rangle, |1\rangle\} : \{|+\rangle, |-\rangle\}$.
+    \item Bob measures $\rho_B$ in the basis $y == 0$ ? $\{u_0, u_1\} = \{\cos{\frac{\pi}{8}}|0\rangle + \sin{\frac{\pi}{8}}|1\rangle, -\sin{\frac{\pi}{8}}|0\rangle + \cos{\frac{\pi}{8}}|1\rangle\}$
+    
+    : $\{v_0, v_1\} =\{\cos{\frac{\pi}{8}}|0\rangle - \sin{\frac{\pi}{8}}|1\rangle, \sin{\frac{\pi}{8}}|0\rangle + \cos{\frac{\pi}{8}}|1\rangle\}$ 
+    \item Alice and Bob will announce their measurement outcomes $a$ and $b$ to Charlie.
+    \item Alice and Bob win the game if and only if $x$ \& $y = a \oplus b$.
+\end{enumerate}
+
+Consider the case where $x = y = 0$. Then, we have: $p_{\text{win}} = \text{tr}(|\Phi^+ \rangle \langle \Phi^+|0u_{0}\rangle \langle 0u_{0}|) + \text{tr}(|\Phi^+ \rangle \langle \Phi^+|1u_{1}\rangle \langle 1u_{1}|)$
+
+$= |\langle 0u_0 |\Phi^+ \rangle|^2 + |\langle 1u_1 |\Phi^+ \rangle|^2 = |\frac{\cos{\frac{\pi}{8}}}{\sqrt{2}}|^2 + |\frac{\cos{\frac{\pi}{8}}}{\sqrt{2}}|^2 = \cos^2{\frac{\pi}{8}} \approx 85\%$.
+
+\hfill
+
+Similar computations can be made for the other three permutations of $x$ and $y$. The same evaluations do not extend to a third party in a tripartite version of the game due to monogamy of entanglement, i.e. if $|\psi\rangle_{ABE} = |\Phi^+\rangle_{AB} \otimes |\theta\rangle_E$, then Eve has no correlation with Alice or Bob and therefore $p_{{guess}_E} = \frac{1}{2}$.
+
+\newpage
+
+\subsubsection{Tsirelson's bound}
+
+Tsirelson's bound demonstrates that the quantum strategy $SQ$ used is optimal. The probability of winning the CHSH game can be expressed as a sum of the winning quadruples $(a, b | x, y)$ averaged over the four possible pairs $(x, y)$ in the form:
+
+\hfill
+
+$p_{\text{win}} = \frac{1}{4} \sum\limits_{x,y\in\{0,1\}}\sum\limits_{a \oplus b = xy} p_{a, b | x, y} = \frac{1}{4}(p_{0, 0 | 0, 0} + p_{0, 0 | 0, 1} + p_{0, 0 | 1, 0} + p_{0, 1 | 1, 1} + p_{1, 0 | 1, 1} + p_{1, 1 | 0, 0} + p_{1, 1 | 0, 1} + p_{1, 1 | 1, 0})$
+
+\hfill
+
+Let $|\psi\rangle_{AB} \in H_A \otimes H_B$ be an arbitrary entangled bipartite state shared by Alice and Bob over their respective Hilbert spaces. Upon receiving $x$ and $y$, Alice and Bob make their respective measurements. Let these measurements be the POVMs $\{A_x^a\}$ and $\{B_y^b\}$ for $a, b \in \{0, 1\}$. Alice and Bob will eventually announce their measurement outcomes $a$ and $b$. Then, $p_{a, b | x, y} = \text{tr}((A_x^a \otimes B_y^b)|\psi\rangle \langle \psi|) = \langle \psi|_{AB}(A_x^a \otimes B_y^b)|\psi\rangle_{AB}$ using the Born rule.
+
+\hfill
+
+For $x, y \in \{0, 1\}$, define the observables $A_x = A_x^0 - A_x^1$, $B_y = B_y^0 - B_y^1$, and the vectors $|i_x\rangle = (A_x \otimes \mathbb{I}_B) |\psi\rangle_{AB}$ and $|j_y\rangle = (\mathbb{I}_A \otimes B_y) |\psi\rangle_{AB}$. Then, we have:
+
+\hfill
+
+$\langle i_x | j_y \rangle = \langle \psi |_{AB}(A_x \otimes \mathbb{I}_B)(\mathbb{I}_A \otimes B_y) |\psi\rangle_{AB} = \langle \psi |_{AB}(A_x  \otimes B_y) |\psi\rangle_{AB}$
+
+$= \langle \psi |_{AB}(A_x^0  \otimes B_y^0) |\psi\rangle_{AB} - \langle \psi |_{AB}(A_x^0  \otimes B_y^1) |\psi\rangle_{AB} - \langle \psi |_{AB}(A_x^1  \otimes B_y^0) |\psi\rangle_{AB} + \langle \psi |_{AB}(A_x^1  \otimes B_y^1) |\psi\rangle_{AB}$
+
+$= p_{0, 0 | x, y} - p_{0, 1 | x, y} - p_{1, 0 | x, y} + p_{1, 1 | x, y}$
+
+\hfill
+
+Using $\sum_{a,b}p_{a,b|x,y}=1$, this gives
+\[
+\langle i_x | j_y \rangle = 1 - 2p_{0,1|x,y} - 2p_{1,0|x,y} = 2p_{0,0|x,y} + 2p_{1,1|x,y} - 1.
+\]
+
+This gives us $p_{0, 1 | x, y} + p_{1, 0 | x, y} = \frac{1}{2} - \frac{\langle i_x | j_y \rangle}{2}$ and $p_{0, 0 | x, y} + p_{1, 1 | x, y} = \frac{1}{2} + \frac{\langle i_x | j_y \rangle}{2}$.
+
+\hfill
+
+Simplifying, $p_{\text{win}} = \frac{1}{4}(\frac{1}{2} - \frac{\langle i_1 | j_1 \rangle}{2} + \frac{1}{2} + \frac{\langle i_0 | j_0 \rangle}{2} + \frac{1}{2} + \frac{\langle i_0 | j_1 \rangle}{2} + \frac{1}{2} + \frac{\langle i_1 | j_0 \rangle}{2}) = \frac{1}{2} + \frac{1}{8}(\langle i_0 | j_0 \rangle + \langle i_0 | j_1 \rangle + \langle i_1 | j_0 \rangle - \langle i_1 | j_1 \rangle)$.
+
+\hfill
+
+Since $\{A_x^a\}$ and $\{B_y^b\}$ are POVMs, their elements have eigenvalues in $[0,1]$, so the observables $A_x$ and $B_y$ have eigenvalues in $[-1,1]$. Hence $\|\ket{i_x}\|^2, \|\ket{j_y}\|^2 \leq \|\ket{\psi}_{AB}\|^2 = 1$.
+
+\hfill
+
+Finally, we have:
+
+\[|\langle i_0 | j_0 \rangle + \langle i_0 | j_1 \rangle + \langle i_1 | j_0 \rangle - \langle i_1 | j_1 \rangle| \leq \frac{1}{\sqrt{2}}(\|\ket{i_0}\|^2 + \|\ket{i_1}\|^2 + \|\ket{j_0}\|^2 + \|\ket{j_1}\|^2) \leq 2\sqrt{2}\]
+
+\[p_{\text{win}} \leq \frac{1}{2} + \frac{2\sqrt{2}}{8} = \cos^2{\frac{\pi}{8}}\]
+The strategy in Section 6.2.2 achieves equality, so this upper bound is optimal.
+
+\newpage
+
+\section{Quantum key distribution}
+
+Recall the two requirements of secure key distribution in cryptography:
+
+\hfill
+
+For a defined error bound $\epsilon$,
+
+\begin{enumerate}
+    \item $\epsilon_c$-correctness: The probability that Alice and Bob do not abort and their keys differ must not exceed $\epsilon_c$, i.e. $\Pr(\text{no abort} \land k_A \neq k_B) \leq \epsilon_c$.
+    \item $\epsilon_s$-secrecy: For an $\ell$-bit key, the ideal joint state of Alice's key and Eve is $\rho_{kE}^{\text{ideal}} = \frac{\mathbb{I}_{2^\ell}}{2^\ell} \otimes \rho_E$, where the key is uniform and independent of Eve. The secrecy requirement is $\frac{1-\Pr(\text{Abort})}{2}\|\rho_{kE}^{\text{actual}}-\rho_{kE}^{\text{ideal}}\|_1 \leq \epsilon_s$, where the states are conditioned on not aborting and $\|\cdot\|_1$ is the trace norm.
+\end{enumerate}
+
+These are the goals to be met by QKDs.
+
+\subsection{Assumptions}
+
+\begin{enumerate}
+    \item All parties are bound by the laws of quantum physics.
+    \item Alice and Bob behave honestly. 
+    \item Alice and Bob have access to private workstations that Eve has no access to.
+    \item Computations performed by Alice and Bob are done perfectly, including uniform random number generation.
+    \item Alice and Bob have access to a classical authenticated channel, i.e. a non-secret channel that Alice and Bob send classical bits through, and Eve can eavesdrop on but she cannot impersonate Alice or Bob, and a quantum communication channel, i.e. a non-secret channel that Alice and Bob send qubits through, and Eve can eavesdrop on.
+\end{enumerate}
+
+Therefore, if Alice prioritises the message authenticity, she should always use the classical authenticated channel.
+
+\subsection{Prepare-and-measure BB84}
+
+The BB84 protocol is the following: 
+
+\begin{enumerate}
+    \item Alice uniformly random generates two bits $x, \theta \in \{0, 1\}$ and prepares a state $H^\theta|x\rangle$ that is sent to Bob.
+    \item Bob uniformly generates one bit $\theta' \in \{0, 1\}$ and measures $H^\theta|x\rangle$ using $\theta'$.
+    \item Before Bob's measurement, the classical-quantum state is $\rho_{XB}^{\theta} = \frac{1}{2}\sum_{x \in \{0,1\}} (|x\rangle\langle x|)_X \otimes (H^{\theta}|x\rangle\langle x|H^{\theta})_B$.
+
+    After Bob measures and records his classical outcome $y$, in the absence of noise the joint classical state is $\rho_{XY}^{\theta,\theta'} = \begin{cases}
+    \frac{1}{2}(|00\rangle\langle00|+|11\rangle\langle11|) & \text{for } \theta=\theta'\\
+    \frac{\mathbb{I}_4}{4} & \text{for } \theta\neq\theta'
+    \end{cases}$.
+
+    \item Bob informs Alice that he has received and measured $H^\theta|x\rangle$.
+
+    \item Alice and Bob announce $\theta$ and $\theta'$ respectively.
+
+    \item Alice and Bob discard the measurement if $\theta \neq \theta'$.
+
+    \item Repeat the above process for a desired key length.
+
+    \item Alice and Bob perform parameter estimation to check whether their outcomes $x_i$ and $y_i$ in the $i$th round are perfectly correlated. This is done by testing a predetermined subset of all the rounds they played. This subset is small so that Eve cannot get much information, but large enough for testing purposes. 
+    \item Alice and Bob perform parameter estimation by selecting a random subset $S$ of the sifted rounds after transmission, to estimate the error rate between their outcomes $x_i$ and $y_i$.
+    \item Alice announces her measured results $x_i$ $\forall$ $i \in \text{subset}$ and Bob checks them against his measured results $y_i$ $\forall$ $i \in \text{subset}$. If $|\{i : x_i \neq y_i\}| > \epsilon \rightarrow$ if you lose enough rounds, it's not just noise interference and it can be deduced that Eve is present, so abort the protocol.
+    \item Alice announces her outcomes $x_i$ for $i \in S$ and Bob compares them with $y_i$. If the observed error rate $\frac{|\{i \in S : x_i \neq y_i\}|}{|S|} > \epsilon$, they abort because the required security cannot be guaranteed, whether the errors arise from noise or eavesdropping. The publicly revealed test bits are discarded.
+    \item Alice and Bob perform information reconciliation. 
+
+    \item Alice and Bob perform privacy amplification, further reducing Eve's knowledge about their current state.
+
+    \item Alice and Bob produce their final secret keys $k_A$ and $k_B$, with a high probability that $k_A = k_B$.
+
+\end{enumerate}
+
+\subsection{Entanglement-based BBM92}
+
+The BBM92 protocol is the following:
+
+\begin{enumerate}
+    \item Alice shares $|\Phi^+\rangle_{AB}$ with Bob.
+    \item Alice uniformly generates one bit $\theta \in \{0, 1\}$ and measures $\rho_A$ using $\{H^\theta|0\rangle, H^\theta|1\rangle\}$. 
+
+    Alice records the classical outcome $x=0$ or $x=1$ for the basis state $H^\theta|x\rangle$. Conditioned on $x$, Bob's ideal state before his measurement is $H^\theta|x\rangle$, reproducing the classical-quantum state of BB84.
+    \item Bob uniformly generates one bit $\theta' \in \{0, 1\}$ and measures $\rho_B$ using $\theta'$.
+
+    \item Alice and Bob inform each other that they have performed their measurements.
+
+    \item Alice and Bob announce $\theta$ and $\theta'$ respectively.
+
+    \item Alice and Bob discard the measurement if $\theta \neq \theta'$.
+
+    \item Repeat the above process for a desired key length.
+
+    \item Alice and Bob perform parameter estimation by selecting a random subset $S$ of the sifted rounds after transmission, to estimate the error rate between their outcomes $x_i$ and $y_i$.
+    
+    \item Alice announces her outcomes $x_i$ for $i \in S$ and Bob compares them with $y_i$. If the observed error rate $\frac{|\{i \in S : x_i \neq y_i\}|}{|S|} > \epsilon$, they abort because the required security cannot be guaranteed, whether the errors arise from noise or eavesdropping. The publicly revealed test bits are discarded.
+
+    \item Alice and Bob perform information reconciliation. 
+
+    \item Alice and Bob perform privacy amplification, further reducing Eve's knowledge about their current state.
+
+    \item Alice and Bob produce their final secret keys $k_A$ and $k_B$, with a high probability that $k_A = k_B$.
+
+\end{enumerate}
+
+Ideally, the state that Alice shares with Bob is maximally entangled. Then, by monogamy of entanglement, $\rho_{ABE} = \rho_{AB} \otimes \rho_{E} \Rightarrow$ Eve has no correlation with Alice or Bob and therefore $p_{{guess}_E} = \frac{1}{2}$. 
+
+\end{document}

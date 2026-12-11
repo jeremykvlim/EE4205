@@ -4,7 +4,7 @@ Notes for [EE4205 Quantum Communication and Cryptography](https://nusmods.com/co
 
 Accompanying literature: [Introduction to Quantum Cryptography](https://www.cambridge.org/highereducation/books/introduction-to-quantum-cryptography/1D3D1FAE02AB40BE3780EBF9E461896B) (Chapters 1-8)
 
-Additional reading: [Caltech CS/PH 120 Quantum Cryptography](http://users.cms.caltech.edu/~vidick/teaching/120_qcrypto/index.html)
+Additional readings: [Caltech CS/PH 120 Quantum Cryptography](http://users.cms.caltech.edu/~vidick/teaching/120_qcrypto/index.html), [TU Delft Quantum Cryptography](https://ocw.tudelft.nl/courses/quantum-cryptography), [edX Quantum Cryptography](https://github.com/vidick/pdfs/blob/master/QCryptoX)
 
 This is a very theroetical course. In fact, I see no reason why it is labelled EE rather than MA given that it is almost all pure mathematics. If you have poor linear algebraic skills, I do not recommend taking this course. Additionally, it is highly advised to take this with some prior knowledge of cryptography and quantum mechanics. A majority of the material is taught without contextual explanations under the assumption that you are already aware of how things should operate in quantum systems, and also what cryptanalytical goals should be met by cryptographic protocols.
 
@@ -17,3 +17,7 @@ Grading scheme:
 * 20% from homework (6 homework assignments of 20 marks each, released on a fortnightly basis, but you can only claim up to 100/120 marks in total; fret not, hardly anyone even reaches this threshold as the homework difficulty is high - the average was 12/20 for one of the easier assignments)
 
 Final grade: A
+
+### 2026 update
+
+It is rather disappointing to see that this course is no longer offered. EE4205 was one of the more intellectually stimulating courses I took during my time at NUS. There are very few undergraduate courses that explore the intersection of mathematics, quantum mechanics and cryptography to such theoretical depth. Given the increasing relevance of post-AI quantum technologies, it is quite unfortunate that future batches of students may no longer have the opportunity to study this under a professor.
